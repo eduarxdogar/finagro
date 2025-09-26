@@ -1,0 +1,4 @@
+{
+  "*.{ts,tsx,js,jsx}": ["prettier --list-different --write","next lint --fix"],
+  "*.md": "prettier --list-different"
+}
