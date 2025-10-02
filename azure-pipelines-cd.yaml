@@ -13,4 +13,4 @@ resources:
       name: Devops
  
 extends:
-  template: Front/azure-pipeline-cd.yaml@Devops
+  template: Front/azure-pipelines-cd.yaml@Devops
