@@ -1,0 +1,16 @@
+trigger:
+  branches:
+    include:
+    - main  
+ 
+variables:
+- group: BuildVariables
+ 
+resources:
+  repositories:
+    - repository: Devops
+      type: git
+      name: Devops
+ 
+extends:
+  template: Front/azure-pipelines-cd.yaml@Devops
