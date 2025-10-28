@@ -121,3 +121,15 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* ------------------------------------------------------------- */
+/* Fix: evitar duplicación del asterisco en labels requeridos    */
+/* (algunos navegadores y librerías lo inyectan automáticamente) */
+/* ------------------------------------------------------------- */
+
+label[for]::after,
+input:required::after {
+  content: none !important;
+  display: none !important;
+}
+
