@@ -3,10 +3,32 @@
 import Button from "@/components/ui/button";
 import Snackbar from "../ui/snackbar";
 import Input from "../ui/input";
+import ReCaptcha, { ReCaptchaRef } from "../ui/recatpcha";
+import { useRef, useState } from "react";
+import { ReCAPTCHA } from "react-google-recaptcha";
 
 export default function LoginForm() {
+  const recaptchaRef = useRef<ReCAPTCHA>(null);
+  const [recaptchaToken, setRecaptchaToken] = useState<string | null>(null);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+
+    if (!recaptchaToken) {
+      console.error("Por favor completa el reCAPTCHA");
+
+      return;
+    }
+
+    // Tu lógica de login...
+
+    // Reset después del submit (si falla)
+    recaptchaRef.current?.reset();
+    setRecaptchaToken(null);
+  };
+
   return (
-    <form className="mx-auto flex w-full max-w-sm flex-col gap-4">
+    <form className="mx-auto flex w-full max-w-sm flex-col gap-4" onSubmit={handleSubmit}>
       <div>
         <Input type="email" placeholder="nombre@finagromail.com" required label="Correo" />
       </div>
@@ -23,10 +45,13 @@ export default function LoginForm() {
         >
           Verificación de seguridad
         </label>
-        <div className="mt-1 flex items-center justify-center gap-2 rounded-md border border-gray-300 p-2">
-          <input id="security-checkbox" type="checkbox" disabled />
-          <span className="text-sm text-gray-600">I&apos;m not a robot</span>
-        </div>
+        <ReCAPTCHA sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY!} ref={recaptchaRef} />
+        <ReCaptcha
+          ref={recaptchaRef}
+          onChange={setRecaptchaToken}
+          onExpired={() => setRecaptchaToken(null)}
+          size="normal"
+        />
       </div>
 
       <Button type="submit">Iniciar sesión</Button>
