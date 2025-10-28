@@ -3,9 +3,9 @@
 import Button from "@/components/ui/button";
 import Snackbar from "../ui/snackbar";
 import Input from "../ui/input";
-import ReCaptcha, { ReCaptchaRef } from "../ui/recatpcha";
 import { useRef, useState } from "react";
 import { ReCAPTCHA } from "react-google-recaptcha";
+import ReCaptchaWrapper from "../ui/recatpcha";
 
 export default function LoginForm() {
   const recaptchaRef = useRef<ReCAPTCHA>(null);
@@ -45,13 +45,12 @@ export default function LoginForm() {
         >
           Verificación de seguridad
         </label>
-        <ReCAPTCHA sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY!} ref={recaptchaRef} />
-        <ReCaptcha
-          ref={recaptchaRef}
-          onChange={setRecaptchaToken}
-          onExpired={() => setRecaptchaToken(null)}
-          size="normal"
-        />
+        <div className="mt-2 flex justify-center">
+          <ReCaptchaWrapper
+            onChange={setRecaptchaToken}
+            onExpired={() => setRecaptchaToken(null)}
+          />
+        </div>
       </div>
 
       <Button type="submit">Iniciar sesión</Button>
