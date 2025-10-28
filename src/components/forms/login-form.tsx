@@ -1,8 +1,8 @@
 "use client";
 
-import Input from "@/components/ui/input";
 import Button from "@/components/ui/button";
-import Snackbar from "@/components/ui/snackbar";
+import Snackbar from "../ui/snackbar";
+import Input from "../ui/input";
 
 export default function LoginForm() {
   return (
