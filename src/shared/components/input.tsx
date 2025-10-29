@@ -4,11 +4,12 @@ import clsx from "clsx";
 
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   label: string;
+  error?: string;
 }
 
-export default function Input({ label, className, ...props }: InputProps) {
+export default function Input({ label, error, className, ...props }: InputProps) {
   return (
-    <label className="flex flex-col">
+    <div className="flex flex-col">
       <div
         className="flex items-center gap-1 text-base leading-6 font-medium tracking-[0.15px] text-[#1C1C1C]"
         style={{ fontFamily: "Roboto, sans-serif" }}
@@ -24,6 +25,7 @@ export default function Input({ label, className, ...props }: InputProps) {
           className,
         )}
       />
-    </label>
+      {error && <p className="mt-1 text-sm text-red-600">{error}</p>}
+    </div>
   );
 }
