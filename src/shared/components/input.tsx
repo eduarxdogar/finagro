@@ -1,6 +1,6 @@
 // src/components/ui/Input.tsx
 import { InputHTMLAttributes } from "react";
-import clsx from "clsx";
+import clsx from "clsx"; 
 
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   label: string;
@@ -15,6 +15,8 @@ export default function Input({ label, error, className, ...props }: InputProps)
         style={{ fontFamily: "Roboto, sans-serif" }}
       >
         <span>{label}</span>
+
+
         {props.required && <span className="text-red-500">*</span>}
       </div>
 
